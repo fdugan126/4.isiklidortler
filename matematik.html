@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05091c">
+<title>Matematik Gezegeni | IŞIK Eğitim Galaksisi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Orbitron:wght@500;700;800&display=swap');
+:root{--cyan:#79e7ff;--gold:#ffdc87;--muted:#a9c4e7;--panel:rgba(8,23,53,.76)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:#f4f8ff;font-family:Nunito,system-ui,sans-serif;background:#030817}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 75% 10%,#15376a 0,transparent 34%),radial-gradient(ellipse at 8% 75%,#14214c 0,transparent 35%),linear-gradient(145deg,#030817,#07142c 58%,#030817)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 18%,#d8f4ff 50%,transparent 60%),radial-gradient(1px 1px at 76% 22%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 45% 72%,#8ddcff 50%,transparent 60%),radial-gradient(1px 1px at 91% 83%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 25% 91%,#fff 50%,transparent 60%);background-size:340px 290px}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(18px,4vw,54px);border-bottom:1px solid #7bdfff22;background:#050d20a8;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.sigil{width:42px;height:42px;border:1px solid #8beaff;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;box-shadow:0 0 24px #38bfff55,inset 0 0 14px #38bfff44}.brand b{font:800 clamp(13px,2vw,18px) Orbitron;letter-spacing:1px}.brand small{display:block;color:#8dddf5;font-size:9px;letter-spacing:2.5px;margin-top:4px}
+.back{color:#d9edff;text-decoration:none;border:1px solid #8bdfff55;border-radius:30px;padding:9px 14px;background:#0b2142aa;font-size:12px}.back:hover{background:#164274}
+main{position:relative;z-index:1;width:min(1160px,92vw);margin:0 auto;padding:34px 0 56px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;min-height:245px;padding:22px 30px;border:1px solid #72dfff3b;border-radius:26px;background:linear-gradient(110deg,#0b2044d9,#08132bd9 58%,#11264a99);box-shadow:0 20px 70px #0005,inset 0 0 45px #288dff12;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--cyan);font-weight:900}.hero h1{font:800 clamp(25px,4vw,43px) Orbitron;margin:10px 0;color:#fff;line-height:1.2}.hero h1 span{color:var(--gold)}.hero p{color:#bdd4f2;line-height:1.6;margin:0;max-width:560px}.planet-wrap{display:grid;place-items:center;min-height:190px;position:relative}.planet{width:160px;height:160px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 27%,#a2eaff 0,#438fdf 18%,#1b4b9e 52%,#071c53 78%);box-shadow:inset -22px -18px 35px #020b2b, inset 10px 8px 25px #b5f1ff88,0 0 40px #328bff99,0 0 95px #287dff55;animation:float 6s ease-in-out infinite}.planet:before{content:"";position:absolute;inset:34% -18%;border:7px solid #83e8ffbb;border-left-color:#d6faff;border-bottom-color:#397ab9;border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 18px #5cdcff77}.planet:after{content:"";position:absolute;inset:18%;border-radius:50%;background:repeating-linear-gradient(165deg,transparent 0 17px,#8ddcff22 18px 22px,transparent 23px 34px);mix-blend-mode:screen}
+@keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 2px 14px}.section-head h2{font:700 17px Orbitron;margin:0;letter-spacing:.5px}.section-head p{font-size:11px;color:#8eadd2;margin:5px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{position:relative;min-height:170px;padding:19px;border:1px solid #7adfff44;border-radius:18px;background:linear-gradient(145deg,#10294fdb,#07152fdc);box-shadow:0 12px 35px #0003;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer;text-decoration:none;color:inherit}.tile:hover{transform:translateY(-5px);border-color:#9beeffaa;box-shadow:0 18px 38px #0005,0 0 24px #1b8cff25}.tile .icon{font-size:30px;filter:drop-shadow(0 0 12px #4dbdff88)}.tile h3{font-size:16px;margin:12px 0 5px}.tile p{font-size:11px;color:#a9c4e7;line-height:1.5;margin:0}.tile .arrow{position:absolute;right:16px;top:17px;color:#85dfff;font-size:18px}.tile.featured{background:linear-gradient(145deg,#174b7c,#0a1c3d 78%);border-color:#7be7ff99}.tile.featured:after{content:"ÖNE ÇIKAN";position:absolute;right:-25px;bottom:14px;transform:rotate(-35deg);font-size:8px;letter-spacing:1px;color:#d9f8ff;background:#1978a9;padding:4px 28px}
+.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:18px}.panel{border:1px solid #79dfff38;border-radius:20px;padding:20px;background:var(--panel);box-shadow:0 12px 35px #0003}.panel h2{font:700 15px Orbitron;margin:0 0 14px}.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.topic{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#0d2345;border:1px solid #6acfff28;color:#d8eaff;font-size:12px}.topic span{color:var(--gold);font-size:16px}.rank-empty{display:flex;align-items:center;gap:13px;padding:13px;border-radius:14px;background:#0d2345}.trophy{font-size:30px}.rank-empty b{display:block;font-size:13px}.rank-empty small{display:block;color:#9db9dc;font-size:11px;margin-top:4px;line-height:1.4}.note{color:#8eaed3;font-size:10px;line-height:1.5;margin:12px 0 0}
+footer{text-align:center;color:#718eb5;font-size:9px;letter-spacing:2px;padding:10px 15px 25px}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .55fr}.planet{width:125px;height:125px}.lower{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:14px}.sigil{width:34px;height:34px}.brand small{font-size:8px}.back{font-size:10px;padding:8px 10px}main{padding-top:20px}.hero{grid-template-columns:1fr;padding:21px}.planet-wrap{min-height:145px}.planet{width:112px;height:112px}.tiles{gap:9px}.tile{min-height:155px;padding:14px}.tile h3{font-size:14px}.topics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="sigil">✦</div><div><b>IŞIK EĞİTİM GALAKSİSİ</b><small>KEŞFET · ÖĞREN · PARLA</small></div></div><a class="back" href="index.html">← Galaksiye Dön</a></header>
+<main>
+<section class="hero"><div><div class="eyebrow">4. SINIF · KEŞİF MERKEZİ</div><h1>MATEMATİK <span>GEZEGENİ</span></h1><p>Sayıların, şekillerin ve problemlerin gizemli dünyasına hoş geldin! Öğren, dene, görevleri tamamla ve galaksideki yerini yükselt.</p></div><div class="planet-wrap"><div class="planet" aria-label="Matematik Gezegeni"></div></div></section>
+<div class="section-head"><div><h2>KEŞİF MERKEZLERİ</h2><p>Bir sonraki adımını seç ve maceraya başla.</p></div></div>
+<section class="tiles">
+<a class="tile" href="#" data-message="Konu anlatımları hazırlanıyor."><span class="arrow">↗</span><div class="icon">📡</div><h3>Konu Anlatımları</h3><p>Yeni konuları keşfet, örneklerle öğren.</p></a>
+<a class="tile" href="#" data-message="Konu çalışma alanı hazırlanıyor."><span class="arrow">↗</span><div class="icon">🧩</div><h3>Konu Çalışmaları</h3><p>Öğrendiklerini adım adım pekiştir.</p></a>
+<a class="tile" href="#" data-message="Etkinlikler hazırlanıyor."><span class="arrow">↗</span><div class="icon">🪐</div><h3>Etkinlikler</h3><p>Matematik görevlerini tamamla.</p></a>
+<a class="tile featured" href="galaksi-yarisi.html"><span class="arrow">↗</span><div class="icon">🚀</div><h3>Galaksi Yolculuğu</h3><p>Roketini hazırla, doğru cevaplarla yıldızlara ulaş!</p></a>
+</section>
+<section class="lower">
+<div class="panel"><h2>BU GEZEGENDE NELER VAR?</h2><div class="topics">
+<div class="topic"><span>✦</span> Doğal sayılar</div><div class="topic"><span>✦</span> Dört işlem</div>
+<div class="topic"><span>✦</span> Kesirler</div><div class="topic"><span>✦</span> Geometri</div>
+<div class="topic"><span>✦</span> Ölçme</div><div class="topic"><span>✦</span> Problemler</div>
+</div><p class="note">Konu başlıkları 4. sınıf matematik içeriklerinin yerleşeceği örnek keşif alanlarıdır. İçerikler kazanımlara göre birlikte düzenlenecek.</p></div>
+<div class="panel"><h2>GALAKSİ SIRALAMASI</h2><div class="rank-empty"><div class="trophy">🏆</div><div><b>Haftanın Kaşifleri</b><small>Öğrenci girişleri ve puan sistemi bağlandığında gerçek sıralama burada görünecek.</small></div></div><p class="note">Haftalık, genel ve sınıf sıralamaları planlandı. Öğrenci puanları ortak veritabanında tutulacak.</p></div>
+</section>
+</main>
+<footer>✦ IŞIK EĞİTİM GALAKSİSİ · IŞIKLI BİLGİNLE EVRENİ AYDINLAT ✦</footer>
+<script>
+document.querySelectorAll('[data-message]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();alert(el.dataset.message)}));
+</script>
+</body></html>
