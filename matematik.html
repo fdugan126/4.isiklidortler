@@ -23,6 +23,37 @@ main{position:relative;z-index:1;width:min(1160px,92vw);margin:0 auto;padding:34
 footer{text-align:center;color:#718eb5;font-size:9px;letter-spacing:2px;padding:10px 15px 25px}
 @media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .55fr}.planet{width:125px;height:125px}.lower{grid-template-columns:1fr}}
 @media(max-width:520px){header{padding:14px}.sigil{width:34px;height:34px}.brand small{font-size:8px}.back{font-size:10px;padding:8px 10px}main{padding-top:20px}.hero{grid-template-columns:1fr;padding:21px}.planet-wrap{min-height:145px}.planet{width:112px;height:112px}.tiles{gap:9px}.tile{min-height:155px;padding:14px}.tile h3{font-size:14px}.topics{grid-template-columns:1fr}}
+
+/* Gece mavisi görsel kimliği */
+:root{--cyan:#a9bfd3;--gold:#d6c18b;--muted:#c1ccda;--panel:rgba(30,46,72,.88)}
+body{background:radial-gradient(ellipse at 75% 10%,#405574 0,transparent 36%),radial-gradient(ellipse at 8% 75%,#344967 0,transparent 38%),linear-gradient(145deg,#263653,#1e2d46 58%,#263653)}
+body:before{opacity:.36}
+header{border-bottom-color:#aabbd122;background:#263653c9}
+.sigil{border-color:#9aafc5;color:#d6c18b;box-shadow:0 0 18px #7895b533,inset 0 0 12px #7895b522}
+.brand small,.eyebrow{color:#b7c8d9}
+.back{color:#e3e9f0;border-color:#9aacc055;background:#314663}
+.back:hover{background:#405775}
+.hero{border-color:#9aacc044;background:linear-gradient(110deg,#344b69e8,#263653e8 58%,#405574bb);box-shadow:0 20px 60px #101a2d55,inset 0 0 40px #b7c8d90a}
+.hero h1 span{color:#d6c18b}
+.hero p{color:#d2dbe5}
+.planet{background:radial-gradient(circle at 32% 27%,#b7c5d3 0,#7d9bb9 18%,#456382 52%,#263653 78%);box-shadow:inset -22px -18px 35px #17243a,inset 10px 8px 25px #dbe4ed55,0 0 28px #91a8c455,0 0 70px #7189a033}
+.planet:before{border-color:#aebed0aa;border-left-color:#e0e5eb;border-bottom-color:#7189a0;box-shadow:0 0 12px #91a8c033}
+.section-head p{color:#bac8d8}
+.tile{border-color:#9aacc044;background:linear-gradient(145deg,#354b68ed,#263653ed);box-shadow:0 12px 30px #101a2d33}
+.tile:hover{border-color:#c0ccd8aa;box-shadow:0 18px 35px #101a2d55}
+.tile .icon{filter:none}
+.tile .arrow{color:#c0ccd8}
+.tile.featured{background:linear-gradient(145deg,#49617d,#293d5b 78%);border-color:#b0bfd088}
+.tile.featured:after{color:#f0e8d5;background:#687d95}
+.tile p{color:#c3cedb}
+.panel{border-color:#9aacc044;background:var(--panel);box-shadow:0 12px 30px #101a2d33}
+.topic{background:#354b68;border-color:#9aacc033;color:#e2e8ef}
+.topic span{color:#d6c18b}
+.note{color:#b4c1d0}
+.rank-empty{background:#354b68}
+.rank-empty small{color:#c0ccd8}
+footer{color:#aab8c8}
+
 </style>
 </head>
 <body>
