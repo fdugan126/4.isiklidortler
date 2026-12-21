@@ -7,16 +7,30 @@ header{position:fixed;z-index:3;top:0;left:0;right:0;padding:clamp(16px,3vw,34px
 .hero{position:fixed;z-index:2;top:18%;left:50%;transform:translateX(-50%);width:min(680px,90vw);text-align:center;pointer-events:none}.kicker{color:#8eeaff;letter-spacing:5px;font-size:10px;font-weight:900;text-shadow:0 0 18px #46cfff}h1{font:800 clamp(27px,5.2vw,58px) Orbitron;margin:13px 0 10px;line-height:1.16;letter-spacing:1px;text-shadow:0 0 28px #419aff66}h1 span{color:var(--gold)}.slogan{margin:0;color:#c7d8f4;font-size:clamp(13px,1.6vw,17px);letter-spacing:.4px}.hint{margin-top:18px;color:#8fb4dc;font-size:11px;letter-spacing:1px}
 .planet-label{position:fixed;z-index:4;left:50%;bottom:10%;transform:translateX(-50%);min-width:270px;text-align:center;padding:14px 22px;border:1px solid #73ddff77;border-radius:16px;background:linear-gradient(130deg,rgba(8,26,60,.9),rgba(5,11,32,.82));box-shadow:0 0 35px #1a8dff33;backdrop-filter:blur(14px);opacity:0;transition:opacity .25s;pointer-events:none}.planet-label.show{opacity:1}.planet-label strong{display:block;font:700 16px Orbitron;color:var(--gold);letter-spacing:1px}.planet-label span{font-size:11px;color:#b7d8f2}footer{position:fixed;z-index:3;bottom:22px;left:0;right:0;text-align:center;color:#7895bc;font-size:10px;letter-spacing:2px;pointer-events:none}.side-note{position:fixed;z-index:3;left:clamp(15px,3vw,42px);bottom:10%;color:#87a9d2;font-size:10px;letter-spacing:2px;writing-mode:vertical-rl;transform:rotate(180deg)}
 @media(max-width:650px){header{padding:15px}.sigil{width:34px;height:34px}.header-tag{font-size:9px;padding:8px}.hero{top:19%}.side-note{display:none}.planet-label{bottom:12%;min-width:230px}footer{font-size:8px;bottom:13px}}
+
+/* Gece mavisi görsel kimliği */
+html,body{background:#263653;color:#edf2f8}
+.vignette{background:radial-gradient(ellipse at 50% 48%,transparent 20%,rgba(8,17,35,.24) 68%,#17243a 120%)}
+.header-tag{color:#d2dbea;border-color:#8498b655;background:#263653bb}
+.sigil{border-color:#8ba5bd;color:#d6c18b;box-shadow:0 0 18px #7895b533,inset 0 0 12px #7895b522}
+.brand small,.kicker{color:#a9c0d5;text-shadow:none}
+h1{text-shadow:0 2px 18px #101c31}
+h1 span{color:#d6c18b}
+.slogan{color:#d0d9e5}.hint,.side-note{color:#a9b9cd}
+.planet-label{border-color:#849bbd77;background:linear-gradient(130deg,rgba(38,54,83,.96),rgba(25,39,63,.94));box-shadow:0 12px 32px #0b142655}
+.planet-label strong{color:#d6c18b}
+footer{color:#9aaec5}
+
 </style></head><body><div id="universe"></div><div class="vignette"></div>
 <header><div class="brand"><div class="sigil">✦</div><div><b>IŞIK EĞİTİM GALAKSİSİ</b><small>KEŞFET · ÖĞREN · PARLA</small></div></div><div class="header-tag">✧ BİLGİNİN SINIRSIZ EVRENİ</div></header>
 <main class="hero"><div class="kicker">YENİ BİR KEŞİF BAŞLIYOR</div><h1>IŞIK'IN <span>YILDIZLARI</span></h1><p class="slogan">Işıklı bilginle evreni aydınlat.</p><div class="hint">DERS GEZEGENLERİNİ KEŞFETMEK İÇİN BİR GEZEGENE DOKUN</div></main><div class="side-note">BİLGİYLE SINIRSIZLIĞA</div><div class="planet-label" id="planetLabel"><strong id="planetName">MATEMATİK</strong><span id="planetDesc">Sayıların gizemini keşfet</span></div><footer>✦ &nbsp; IŞIK EĞİTİM GALAKSİSİ &nbsp; ✦ &nbsp; 4. SINIF KEŞİF ALANI</footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const root=document.querySelector('#universe'),scene=new THREE.Scene();scene.background=new THREE.Color(0x030713);scene.fog=new THREE.FogExp2(0x050a20,.008);
+const root=document.querySelector('#universe'),scene=new THREE.Scene();scene.background=new THREE.Color(0x263653);scene.fog=new THREE.FogExp2(0x263653,.008);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,500);camera.position.set(0,4,34);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;root.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0x647bb8,1.1));const sun=new THREE.PointLight(0x9bdfff,190,180);sun.position.set(-12,12,15);scene.add(sun);const glow=new THREE.PointLight(0x426bff,95,130);glow.position.set(16,-8,-15);scene.add(glow);
-const starPositions=[];for(let i=0;i<2400;i++)starPositions.push((Math.random()-.5)*230,(Math.random()-.5)*130,-Math.random()*210);const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xc4e8ff,size:.28,transparent:true,opacity:.86})));
+scene.add(new THREE.AmbientLight(0x9aabc2,.85));const sun=new THREE.PointLight(0x9aafc8,105,180);sun.position.set(-12,12,15);scene.add(sun);const glow=new THREE.PointLight(0x7189b0,48,130);glow.position.set(16,-8,-15);scene.add(glow);
+const starPositions=[];for(let i=0;i<2400;i++)starPositions.push((Math.random()-.5)*230,(Math.random()-.5)*130,-Math.random()*210);const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xd7dfeb,size:.22,transparent:true,opacity:.7})));
 for(let i=0;i<8;i++){const cloud=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshBasicMaterial({color:[0x153b86,0x40206e,0x075a78][i%3],transparent:true,opacity:.075,depthWrite:false}));cloud.scale.set(12+Math.random()*12,5+Math.random()*8,2+Math.random()*3);cloud.position.set((Math.random()-.5)*65,(Math.random()-.5)*30,-45-Math.random()*65);scene.add(cloud)}
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),planets=[];
 const subjects=[{name:'MATEMATİK',desc:'Sayıların gizemini keşfet',color:0x247de0,emissive:0x082c72,r:3.35,orbit:10.2,speed:.15,angle:2.55,active:true},{name:'TÜRKÇE',desc:'Kelimelerin gücüyle yol al',color:0xd66b4b,emissive:0x592014,r:2.25,orbit:16.2,speed:.105,angle:4.25},{name:'FEN BİLİMLERİ',desc:'Bilimin ışığında evreni çöz',color:0x25a98e,emissive:0x064b3b,r:2.7,orbit:22,speed:.08,angle:5.55},{name:'SOSYAL BİLGİLER',desc:'Dünyayı ve geçmişi tanı',color:0xb18aeb,emissive:0x39215f,r:2.15,orbit:27.5,speed:.065,angle:3.4}];
