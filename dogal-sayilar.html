@@ -25,6 +25,7 @@ main{position:relative;z-index:1;width:min(1080px,92vw);margin:auto;padding:28px
 .example{margin-top:14px;padding:12px;border-left:3px solid var(--gold);background:#263653;border-radius:0 10px 10px 0;color:#d5dde6;font-size:12px;line-height:1.55}
 .quiz-question{font-size:15px;font-weight:800;line-height:1.5;margin:14px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{padding:12px;border:1px solid #aab8c877;border-radius:11px;background:#263653;color:#eef2f6;text-align:left;font:700 13px Nunito;cursor:pointer}.answer:hover{border-color:var(--gold);background:#405574}.answer:disabled{cursor:default;opacity:.9}.answer.correct{border-color:#b8c6a6;background:#465b50}.answer.wrong{border-color:#c69d91;background:#654b4a}.feedback{min-height:42px;margin-top:12px;color:#d7e0e9;font-size:12px;line-height:1.5}.score{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:#d5dde6;font-size:11px}.score b{color:var(--gold);font:700 14px Orbitron}
 .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.mission{padding:16px;border:1px solid var(--line);border-radius:15px;background:#344b69cc}.mission .symbol{font-size:23px}.mission h3{font-size:13px;margin:9px 0 5px}.mission p{font-size:11px;line-height:1.5;color:#c5d0dc;margin:0}
+.round-controls{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.round-result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.round-card{padding:14px;border-radius:13px;background:#263653;border:1px solid #aab8c833;text-align:center}.round-card small{display:block;color:#c4d0dc;font-size:10px}.round-card strong{display:block;color:var(--gold);font:700 20px Orbitron;margin-top:7px}.number-line{position:relative;margin:24px 8px 14px;height:50px;border-top:3px solid #a9bacb}.number-line:before,.number-line:after{content:"";position:absolute;top:-8px;width:3px;height:15px;background:#d6c18b}.number-line:before{left:0}.number-line:after{right:0}.line-labels{display:flex;justify-content:space-between;color:#d5dde6;font-size:11px}.round-explain{margin-top:12px;min-height:44px;color:#d5dde6;font-size:12px;line-height:1.55}
 .notice{margin-top:18px;padding:13px 15px;border:1px solid #aab8c833;border-radius:12px;color:#c5d0dc;background:#263653aa;font-size:10px;line-height:1.5}
 footer{text-align:center;color:#aab8c8;font-size:9px;letter-spacing:2px;padding:8px 12px 24px}
 @media(max-width:720px){.hero{grid-template-columns:1fr 120px;padding:22px}.crystal-scene{height:120px}.crystal{width:58px;height:78px}.orbit{width:125px}.path{grid-template-columns:repeat(2,1fr)}.lab{grid-template-columns:1fr}.mission-grid{grid-template-columns:1fr 1fr}}
@@ -42,7 +43,8 @@ footer{text-align:center;color:#aab8c8;font-size:9px;letter-spacing:2px;padding:
 <div class="step"><b>03</b><div><span>Basamak Değeri</span><small>Rakamların sayı içindeki değeri</small></div></div>
 <div class="step"><b>04</b><div><span>Okuma ve Yazma</span><small>Sayıları doğru ifade etme</small></div></div>
 <div class="step"><b>05</b><div><span>Karşılaştırma</span><small>Büyük, küçük ve eşit</small></div></div>
-<div class="step"><b>06</b><div><span>Büyük Keşif Görevi</span><small>Öğrendiklerini birleştir</small></div></div>
+<div class="step"><b>06</b><div><span>Yuvarlama Üssü</span><small>En yakın onluk ve yüzlük</small></div></div>
+<div class="step"><b>07</b><div><span>Büyük Keşif Görevi</span><small>Öğrendiklerini birleştir</small></div></div>
 </section>
 
 <div class="section-title"><div><h2>ETKİLEŞİMLİ LABORATUVAR</h2><p>Sayıları incele, rakamları seç ve basamakların sırrını çöz.</p></div></div>
@@ -59,6 +61,26 @@ footer{text-align:center;color:#aab8c8;font-size:9px;letter-spacing:2px;padding:
 <div class="place-result" style="margin-top:14px" id="customResult" aria-live="polite"><strong>5.284.316</strong><span>Beş milyon iki yüz seksen dört bin üç yüz on altı</span></div>
 <div class="example">İpucu: Sayıyı sağdan başlayarak üçlü gruplara ayır. Bu gruplara <b>bölük</b> denir.</div>
 </div>
+</section>
+
+<div class="section-title"><div><h2>YUVARLAMA ÜSSÜ</h2><p>Sayıyı en yakın onluğa veya yüzlüğe yuvarla. Kararını sayı doğrusu üzerinde keşfet.</p></div></div>
+<section class="panel" id="roundingLab">
+<h3>🪐 YUVARLAMA KEŞFİ</h3>
+<p class="intro">Bir doğal sayı yaz ve hangi basamağa yuvarlamak istediğini seç. Sistem sana iki en yakın katı ve sonucu gösterecek.</p>
+<div class="round-controls">
+<div><label for="roundNumber" class="intro">İncelenecek sayı (1–9.999.999)</label><input id="roundNumber" class="number-input" inputmode="numeric" maxlength="7" value="347"></div>
+<div><label for="roundPlace" class="intro">Yuvarlama basamağı</label><select id="roundPlace" class="number-input"><option value="10">En yakın onluk</option><option value="100">En yakın yüzlük</option></select></div>
+</div>
+<div class="actions"><button class="btn gold" id="roundBtn">Yuvarlamayı keşfet</button><button class="btn" id="roundExample">Örnek: 365</button></div>
+<div class="round-result">
+<div class="round-card"><small>En yakın alt kat</small><strong id="lowerRound">340</strong></div>
+<div class="round-card"><small>En yakın üst kat</small><strong id="upperRound">350</strong></div>
+</div>
+<div class="number-line" aria-hidden="true"></div>
+<div class="line-labels"><span id="lowerLabel">340</span><span id="upperLabel">350</span></div>
+<div class="round-card" style="margin-top:14px"><small>Yuvarlanmış sayı</small><strong id="roundedValue">350</strong></div>
+<div class="round-explain" id="roundExplain" aria-live="polite">347, 340 ile 350 arasındadır. Birler basamağı 7 olduğu için en yakın onluğa 350 olarak yuvarlanır.</div>
+<div class="example"><b>Kural:</b> Yuvarladığın basamağın sağındaki rakam 0, 1, 2, 3 veya 4 ise aşağı; 5, 6, 7, 8 veya 9 ise yukarı yuvarla.</div>
 </section>
 
 <div class="section-title"><div><h2>KRİSTAL GÖREVİ</h2><p>Bilgini dene. Doğru cevabınla keşif puanı kazan.</p></div></div>
@@ -86,6 +108,7 @@ function answer(i,button){const q=questions[qIndex],buttons=[...document.querySe
 function finishTask(){document.querySelector('#quizPanel').innerHTML='<h3>✦ GÖREV TAMAMLANDI</h3><div class="quiz-question">Tebrikler, sayı avcısı! '+completed.size+' bilgi kristalinden '+completed.size+' tanesini topladın.</div><p class="intro">Bu denemede '+points+' puan kazandın. Yeni görevler yakında galaksiye eklenecek.</p><button class="btn gold" id="again">Görevi yeniden oyna</button>';document.querySelector('#again').addEventListener('click',startAgain)}
 function nextTask(){if(qIndex<questions.length-1){qIndex++;renderQuestion()}else finishTask()}
 function startAgain(){qIndex=0;points=0;completed.clear();document.querySelector('#quizPanel').innerHTML='<h3>✦ GÖREV 1 · SAYI AVCILARI</h3><div class="quiz-question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="score"><span>Bu keşiften kazandığın puan</span><b id="score">0 PUAN</b></div><div class="actions"><button class="btn" id="nextBtn" disabled>Sonraki görev →</button></div>';document.querySelector('#progress').style.width='0%';document.querySelector('#progressText').textContent='0 / 4';renderQuestion();document.querySelector('#nextBtn').addEventListener('click',nextTask)}
+function roundingExplore(){const raw=document.querySelector('#roundNumber').value.replace(/\\D/g,'');const n=Number(raw),unit=Number(document.querySelector('#roundPlace').value);if(!raw||n<1||n>9999999){document.querySelector('#roundExplain').textContent='Lütfen 1 ile 9.999.999 arasında bir doğal sayı yaz.';return}const lower=Math.floor(n/unit)*unit,upper=lower+unit,rounded=Math.floor(n/unit+0.5)*unit,lowerDistance=n-lower,upperDistance=upper-n;document.querySelector('#lowerRound').textContent=fmt(lower);document.querySelector('#upperRound').textContent=fmt(upper);document.querySelector('#lowerLabel').textContent=fmt(lower);document.querySelector('#upperLabel').textContent=fmt(upper);document.querySelector('#roundedValue').textContent=fmt(rounded);const place=unit===10?'birler':'onlar';let reason;if(lowerDistance===upperDistance)reason='Sayı iki katına da eşit uzaklıkta. 5 kuralı gereği yukarı yuvarlarız.';else if(rounded===upper)reason='Sayı üstteki kata daha yakın. Bu yüzden yukarı yuvarlanır.';else reason='Sayı alttaki kata daha yakın. Bu yüzden aşağı yuvarlanır.';document.querySelector('#roundExplain').textContent=fmt(n)+' sayısı '+fmt(lower)+' ile '+fmt(upper)+' arasındadır. '+(unit===10?'Birler':'Onlar')+' basamağındaki rakama bakarız. '+reason+' Sonuç: '+fmt(rounded)+'.'}document.querySelector('#roundBtn').addEventListener('click',roundingExplore);document.querySelector('#roundExample').addEventListener('click',()=>{document.querySelector('#roundNumber').value='365';document.querySelector('#roundPlace').value='100';roundingExplore()});roundingExplore();
 document.querySelector('#nextBtn').addEventListener('click',nextTask);
 renderQuestion();
 </script></body></html>
