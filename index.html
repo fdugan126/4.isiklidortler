@@ -1,60 +1,105 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263653"><title>IŞIK Eğitim Galaksisi | Uzay Akademisi</title>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172943">
+<title>IŞIK Eğitim Galaksisi | Uzay Akademisi</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Orbitron:wght@500;700;800&display=swap');
-:root{--navy:#263653;--deep:#17243a;--gold:#d6c18b;--text:#edf2f8}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--deep);color:var(--text);font-family:Nunito,system-ui,sans-serif}#academy{position:fixed;inset:0}canvas{display:block}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,15,29,.28),transparent 28%,transparent 72%,rgba(8,15,29,.28)),linear-gradient(0deg,rgba(8,15,29,.48),transparent 32%,rgba(8,15,29,.2));z-index:1}
-header{position:fixed;z-index:3;top:0;left:0;right:0;padding:clamp(14px,2.5vw,28px) clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}.brand{display:flex;align-items:center;gap:12px}.sigil{width:42px;height:42px;border:1px solid #8ba5bd;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px;box-shadow:0 0 20px #7895b533,inset 0 0 12px #7895b522}.brand b{font:800 clamp(12px,1.8vw,18px) Orbitron;letter-spacing:1px}.brand small{display:block;color:#a9c0d5;font-size:9px;letter-spacing:2.5px;margin-top:4px}.top-tag{border:1px solid #a7b7ca55;background:#1d2d46bb;padding:9px 14px;border-radius:30px;color:#d2dbea;font-size:10px;letter-spacing:1.5px;backdrop-filter:blur(10px)}
-.intro{position:fixed;z-index:2;top:13%;left:50%;transform:translateX(-50%);width:min(650px,88vw);text-align:center;pointer-events:none;text-shadow:0 2px 16px #101b2d}.eyebrow{font-size:10px;letter-spacing:4px;color:#c2cddd;font-weight:900}h1{font:800 clamp(24px,4vw,43px) Orbitron;letter-spacing:1px;margin:9px 0 7px}h1 span{color:var(--gold)}.sub{font-size:clamp(12px,1.5vw,15px);color:#d2dbe7;margin:0}.instruction{margin-top:12px;font-size:10px;letter-spacing:1.4px;color:#aebed0}
-.door-info{position:fixed;z-index:4;left:50%;bottom:6%;transform:translateX(-50%);width:min(360px,86vw);padding:12px 18px;text-align:center;border:1px solid #9baec477;border-radius:15px;background:rgba(25,39,63,.92);backdrop-filter:blur(14px);box-shadow:0 12px 30px #0b142655;opacity:0;transition:opacity .2s;pointer-events:none}.door-info.show{opacity:1}.door-info strong{display:block;color:var(--gold);font:700 14px Orbitron;letter-spacing:1px}.door-info span{font-size:11px;color:#d0d9e5}.foot{position:fixed;z-index:2;bottom:13px;left:0;right:0;text-align:center;color:#a0b1c5;font-size:9px;letter-spacing:2px;pointer-events:none}
-@media(max-width:600px){header{padding:13px}.sigil{width:34px;height:34px}.top-tag{font-size:8px;padding:8px}.intro{top:15%}.eyebrow{letter-spacing:2px;font-size:8px}.instruction{font-size:8px}.foot{font-size:7px}}
-</style></head><body><div id="academy"></div><div class="shade"></div>
-<header><div class="brand"><div class="sigil">✦</div><div><b>IŞIK UZAY AKADEMİSİ</b><small>IŞIK EĞİTİM GALAKSİSİ</small></div></div><div class="top-tag">✧ BİLGİNİN SINIRSIZ EVRENİ</div></header>
-<main class="intro"><div class="eyebrow">KEŞİF KORİDORUNA HOŞ GELDİN</div><h1>HANGİ <span>DÜNYAYI</span> KEŞFEDECEKSİN?</h1><p class="sub">Her kapı yeni bir öğrenme evrenine açılır.</p><div class="instruction">BİR DERS KAPISINA YAKLAŞ · GEZEGENİ KEŞFET · KAPIYI AÇ</div></main>
-<div class="door-info" id="doorInfo"><strong id="doorName">MATEMATİK GEZEGENİ</strong><span id="doorDesc">Sayıların gizemini keşfet</span></div><div class="foot">✦ IŞIK EĞİTİM GALAKSİSİ · IŞIKLI BİLGİNLE EVRENİ AYDINLAT ✦</div>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap');
+:root{--navy:#172943;--blue:#284a70;--gold:#e4c77f;--white:#f4f7fc}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#14243c;color:var(--white);font-family:Nunito,Arial,sans-serif}
+#academy{position:fixed;inset:0}canvas{display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,20,39,.25),transparent 28%,transparent 72%,rgba(8,20,39,.36)),linear-gradient(90deg,rgba(8,20,39,.14),transparent 25%,transparent 75%,rgba(8,20,39,.14))}
+header{position:fixed;z-index:3;top:0;left:0;right:0;padding:clamp(14px,2.3vw,28px) clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:2px solid #e4c77f;border-radius:50%;display:grid;place-items:center;color:#f2d58e;font-size:27px;background:#172943bb;box-shadow:0 0 22px #e4c77f55}.brand b{font:800 clamp(13px,1.8vw,20px) Orbitron;letter-spacing:1px}.brand small{display:block;color:#d6e1ef;font-size:10px;letter-spacing:2px;margin-top:4px}
+.top-pill{border:1px solid #b8cce488;background:#1c3555cc;border-radius:30px;padding:10px 17px;font-size:11px;letter-spacing:1.2px;backdrop-filter:blur(12px)}
+.hero{position:fixed;z-index:2;top:13%;left:50%;transform:translateX(-50%);width:min(680px,88vw);text-align:center;pointer-events:none;text-shadow:0 3px 16px #07152a}
+.eyebrow{font-size:10px;font-weight:900;letter-spacing:4px;color:#d9e7f7}h1{font:800 clamp(23px,4vw,43px) Orbitron;margin:9px 0 8px;letter-spacing:1px}h1 span{color:#f0d38d}.hero p{margin:0;color:#e3ebf5;font-size:clamp(12px,1.5vw,16px)}
+.hint{margin-top:13px;color:#d6e1ee;font-size:10px;letter-spacing:1.7px}
+.door-label{position:fixed;z-index:3;width:clamp(126px,17vw,220px);padding:10px 12px;border-radius:15px;text-align:center;background:linear-gradient(145deg,#244467eF,#172943eF);border:1px solid var(--accent);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 35%,transparent);pointer-events:none;backdrop-filter:blur(8px)}
+.door-label b{display:block;font:700 clamp(10px,1.2vw,14px) Orbitron;letter-spacing:.4px}.door-label small{display:block;margin-top:4px;color:#e0e9f4;font-size:10px}
+.label-math{left:2.2%;top:40%;--accent:#43c9ff}.label-turkish{left:20%;top:54%;--accent:#ffb85c}.label-science{right:20%;top:54%;--accent:#7fe18a}.label-social{right:2.2%;top:40%;--accent:#c59aff}
+.robot-note{position:fixed;z-index:3;left:50%;bottom:13%;transform:translateX(-50%);padding:10px 17px;border-radius:18px;background:#f3f7ff;color:#18304d;font-weight:800;font-size:12px;box-shadow:0 8px 25px #07152a55;pointer-events:none}
+.robot-note:after{content:"";position:absolute;left:25%;bottom:-8px;border-width:9px 9px 0;border-style:solid;border-color:#f3f7ff transparent transparent}
+.status{position:fixed;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);border:1px solid #d9c17c99;border-radius:30px;background:#172d4ddd;padding:9px 22px;color:#f2d58e;font-size:11px;font-weight:900;letter-spacing:1.4px;white-space:nowrap;pointer-events:none}
+.door-info{position:fixed;z-index:5;left:50%;bottom:7%;transform:translateX(-50%);width:min(380px,88vw);padding:12px 18px;text-align:center;border:1px solid #d8c17eaa;border-radius:16px;background:#172b48f2;box-shadow:0 12px 30px #07152a77;opacity:0;transition:opacity .2s;pointer-events:none}.door-info.show{opacity:1}.door-info strong{display:block;color:#f0d38d;font:700 13px Orbitron}.door-info span{font-size:11px;color:#e1eaf4}
+@media(max-width:650px){header{padding:12px}.logo{width:36px;height:36px;font-size:20px}.brand small{font-size:8px}.top-pill{font-size:8px;padding:8px}.hero{top:15%}.eyebrow{font-size:8px;letter-spacing:2px}.hint{font-size:8px}.door-label{width:112px;padding:7px 5px}.door-label small{font-size:8px}.label-math{left:1%;top:43%}.label-turkish{left:2%;top:63%}.label-science{right:2%;top:63%}.label-social{right:1%;top:43%}.robot-note{bottom:13%;font-size:10px}.status{bottom:15px;font-size:9px}}
+</style>
+</head>
+<body>
+<div id="academy"></div><div class="vignette"></div>
+<header><div class="brand"><div class="logo">✦</div><div><b>IŞIK UZAY AKADEMİSİ</b><small>IŞIK EĞİTİM GALAKSİSİ</small></div></div><div class="top-pill">✧ BİLGİNİN SINIRSIZ EVRENİ</div></header>
+<main class="hero"><div class="eyebrow">KEŞFET · ÖĞREN · BAŞAR</div><h1>IŞIK <span>UZAY AKADEMİSİ</span></h1><p>Işıklı bilginle evreni aydınlat.</p><div class="hint">BİR GEZEGEN SEÇ VE KEŞFE BAŞLA</div></main>
+<div class="door-label label-math"><b>MATEMATİK GEZEGENİ</b><small>Sayıların büyülü dünyasını keşfet</small></div>
+<div class="door-label label-turkish"><b>TÜRKÇE GEZEGENİ</b><small>Kelimelerin gücüyle yolculuğa çık</small></div>
+<div class="door-label label-science"><b>FEN BİLİMLERİ</b><small>Bilimin sırlarını keşfet</small></div>
+<div class="door-label label-social"><b>SOSYAL BİLGİLER</b><small>Dünyayı ve geçmişi tanı</small></div>
+<div class="robot-note">Merhaba kaşif! Hadi, keşfetmeye başlayalım!</div>
+<div class="status">✦ KEŞFET &nbsp; ★ ÖĞREN &nbsp; ✦ BAŞAR</div>
+<div class="door-info" id="doorInfo"><strong id="doorName">MATEMATİK GEZEGENİ</strong><span id="doorDesc">Keşif merkezine girmek için tıkla.</span></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const root=document.querySelector('#academy'),scene=new THREE.Scene();scene.background=new THREE.Color(0x263653);scene.fog=new THREE.Fog(0x263653,19,58);
-const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,120);camera.position.set(0,3.25,10.5);camera.lookAt(0,2.7,-13);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xb9c9dc,0x18243a,2.0));const ambient=new THREE.AmbientLight(0x9cabc0,.65);scene.add(ambient);
-function light(color,intensity,pos,distance=30){const l=new THREE.PointLight(color,intensity,distance);l.position.set(...pos);scene.add(l);return l}
-light(0xd6c18b,65,[0,7,-8],38);light(0x7895bd,38,[-4,4,2],24);light(0x7895bd,38,[4,4,-18],24);
-const mat=(color,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-function box(w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);scene.add(m);return m}
-const wall=mat(0x293b58,.88),wallDark=mat(0x1a2941,.85),floorMat=mat(0x354966,.48,.2),trim=mat(0x9aabc0,.4,.55),gold=mat(0xb9a16e,.42,.55),doorMat=mat(0x304663,.52,.25),ceilingMat=mat(0x202f48,.9);
-box(11,.35,48,floorMat,0,-.2,-12);box(11,.35,48,ceilingMat,0,7.2,-12);box(.35,7.5,48,wall,-5.5,3.5,-12);box(.35,7.5,48,wall,5.5,3.5,-12);
-box(.3,7.5,48,wallDark,-5.28,3.5,-12);box(.3,7.5,48,wallDark,5.28,3.5,-12);
-for(let z=-35;z<11;z+=4){box(10.6,.035,.055,trim,0,-.015,z);box(.045,.035,10.5,trim,-5.25,.015,z)}
-for(let z=-34;z<10;z+=8){const panel=box(3.2,.025,5,mat(0x405573,.65,.15),0,7.0,z);const lamp=box(1.2,.045,.16,gold,0,6.94,z);light(0x9eb2cc,10,[0,6.65,z],8)}
-// Corridor end and architectural ribs
-box(11,7.5,.35,wallDark,0,3.5,-36.1);
-for(let z=-34;z<9;z+=8){for(const x of [-5.05,5.05]){box(.13,7.1,.22,trim,x,3.5,z);box(.22,.14,1.1,gold,x,6.9,z)}}
-// Door poster canvas
-function posterTexture(title,subtitle,accent){const c=document.createElement('canvas');c.width=512;c.height=640;const g=c.getContext('2d');const grad=g.createLinearGradient(0,0,512,640);grad.addColorStop(0,'#354b69');grad.addColorStop(1,'#17263f');g.fillStyle=grad;g.fillRect(0,0,512,640);g.strokeStyle='#b9a16e';g.lineWidth=8;g.strokeRect(18,18,476,604);g.strokeStyle='#8fa3bb';g.lineWidth=2;g.strokeRect(34,34,444,572);g.fillStyle='#d6c18b';g.font='bold 31px Arial';g.textAlign='center';g.fillText('IŞIK UZAY AKADEMİSİ',256,88);g.fillStyle='#eef2f7';g.font='bold 47px Arial';g.fillText(title,256,490);g.fillStyle='#c2cfdd';g.font='24px Arial';g.fillText(subtitle,256,535);g.fillStyle=accent;g.beginPath();g.arc(256,270,112,0,Math.PI*2);g.fill();g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.arc(220,232,55,0,Math.PI*2);g.fill();g.strokeStyle='#d6c18b';g.lineWidth=5;g.beginPath();g.ellipse(256,270,157,52,-.35,0,Math.PI*2);g.stroke();return new THREE.CanvasTexture(c)}
+const root=document.querySelector('#academy'),scene=new THREE.Scene();scene.background=new THREE.Color(0x172943);scene.fog=new THREE.Fog(0x172943,24,65);
+const camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,.1,120);camera.position.set(0,3.25,11);camera.lookAt(0,2.8,-12);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdceaff,0x31425b,2.5));scene.add(new THREE.AmbientLight(0xc1d8f2,.75));
+function point(color,intensity,pos,dist=30){const l=new THREE.PointLight(color,intensity,dist);l.position.set(...pos);scene.add(l)}
+point(0xffd98e,85,[0,7,-7],42);point(0x58cfff,55,[-4,4,1],28);point(0x8b9dff,48,[4,4,-16],30);point(0xffc477,35,[0,3,8],22);
+const material=(color,rough=.65,metal=.12,emissive=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,emissive,emissiveIntensity:.18});
+function block(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o}
+const floor=material(0x58708e,.36,.28),wall=material(0x536b88,.7,.18),dark=material(0x263d5d,.72,.25),silver=material(0xc1d0df,.35,.65),gold=material(0xe4c77f,.32,.65,0x8b6b2e),glass=new THREE.MeshPhysicalMaterial({color:0x245a88,metalness:.25,roughness:.16,transparent:true,opacity:.68,emissive:0x123b69,emissiveIntensity:.4});
+block(12,.35,52,floor,0,-.2,-12);block(12,.35,52,dark,0,7.25,-12);block(.35,7.5,52,wall,-6,3.5,-12);block(.35,7.5,52,wall,6,3.5,-12);
+// luminous architectural ribs and floor guides
+for(let z=-38;z<11;z+=5){for(const x of [-5.78,5.78]){block(.13,7,.22,silver,x,3.45,z);block(.2,.12,1.3,gold,x,6.9,z)}block(11.5,.035,.07,gold,0,.015,z)}
+for(let z=-34;z<8;z+=8){block(10.8,.05,3.4,glass,0,7.02,z);block(1.4,.08,.16,gold,0,6.94,z)}
+// Huge panoramic galaxy window at the end
+block(10,5.8,.22,dark,0,3.35,-38);block(8.9,4.65,.12,glass,0,3.55,-37.82);
+const galaxy=new THREE.Group();galaxy.position.set(0,3.6,-37.65);scene.add(galaxy);
+const core=new THREE.Mesh(new THREE.SphereGeometry(.45,24,18),new THREE.MeshBasicMaterial({color:0xffd99a}));galaxy.add(core);
+for(let i=0;i<5;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05+i*.35,.035,8,100),new THREE.MeshBasicMaterial({color:[0x76bfff,0xa58bff,0xffb7df,0x6ce5df,0xe4c77f][i],transparent:true,opacity:.7}));ring.scale.y=.38;ring.rotation.z=i*.38;galaxy.add(ring)}
+// Portal doorways, each with luminous circular frame and its own floating planet
 const subjects=[
-{name:'MATEMATİK GEZEGENİ',short:'MATEMATİK',desc:'Sayıların gizemini keşfet · Keşif merkezine gir',subtitle:'SAYILARIN EVRENİ',color:0x568ac0,route:'matematik.html',active:true,side:-1,z:-3},
-{name:'TÜRKÇE GEZEGENİ',short:'TÜRKÇE',desc:'Kelimelerin gücüyle yeni dünyalar keşfet',subtitle:'KELİMELERİN DÜNYASI',color:0xb77d70,route:null,active:false,side:1,z:-8},
-{name:'FEN BİLİMLERİ GEZEGENİ',short:'FEN BİLİMLERİ',desc:'Deneyler ve bilimsel keşifler seni bekliyor',subtitle:'BİLİMİN IŞIĞI',color:0x68a99a,route:null,active:false,side:-1,z:-15},
-{name:'SOSYAL BİLGİLER GEZEGENİ',short:'SOSYAL BİLGİLER',desc:'Dünyayı, tarihi ve kültürleri keşfet',subtitle:'DÜNYA VE İNSAN',color:0x9b8abb,route:null,active:false,side:1,z:-20}
+{name:'MATEMATİK GEZEGENİ',desc:'Sayıların büyülü dünyasını keşfet. Keşif merkezine hoş geldin!',color:0x42caff,side:-1,z:-2,route:'matematik.html',active:true,planet:0x36aee8},
+{name:'TÜRKÇE GEZEGENİ',desc:'Kelimelerin gücüyle yeni dünyalara yolculuk. Çok yakında!',color:0xffb65c,side:-1,z:-12,route:null,active:false,planet:0xd98c56},
+{name:'FEN BİLİMLERİ GEZEGENİ',desc:'Deneyler, doğa ve bilimin sırları seni bekliyor. Çok yakında!',color:0x75df91,side:1,z:-2,route:null,active:false,planet:0x65c77e},
+{name:'SOSYAL BİLGİLER GEZEGENİ',desc:'Dünyayı, tarihi ve kültürleri keşfet. Çok yakında!',color:0xc59aff,side:1,z:-12,route:null,active:false,planet:0x8d79c8}
 ];
-const clickable=[];const planetGroups=[];
-function addDoor(s,i){const x=s.side*5.12,z=s.z,normal=s.side;const frameMat=gold;
-const frame=box(.18,4.55,.22,frameMat,x,2.25,z);const door=box(.12,4.25,2.55,doorMat,x-normal*.12,2.2,z);
-box(.16,4.42,.12,trim,x-normal*.2,2.22,z-1.34);box(.16,4.42,.12,trim,x-normal*.2,2.22,z+1.34);box(.16,.12,2.78,trim,x-normal*.2,4.43,z);box(.16,.12,2.78,trim,x-normal*.2,.03,z);
-const poster=new THREE.Mesh(new THREE.PlaneGeometry(2.05,2.55),new THREE.MeshStandardMaterial({map:posterTexture(s.short,s.subtitle,'#'+s.color.toString(16).padStart(6,'0')),roughness:.7,side:THREE.DoubleSide}));poster.position.set(x-normal*.23,2.85,z);poster.rotation.y=normal*Math.PI/2;scene.add(poster);
-const hit=new THREE.Mesh(new THREE.BoxGeometry(.5,4.6,2.9),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(x-normal*.25,2.25,z);scene.add(hit);hit.userData.subject=s;clickable.push(hit);
-const handle=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),gold);handle.position.set(x-normal*.32,1.8,z+normal*.88);scene.add(handle);
-const globe=new THREE.Group();globe.position.set(x-normal*.38,5.25,z);scene.add(globe);const sphere=new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshStandardMaterial({color:s.color,roughness:.65,metalness:.1,emissive:s.color,emissiveIntensity:.18}));globe.add(sphere);const ring=new THREE.Mesh(new THREE.TorusGeometry(.82,.025,8,80),gold);ring.rotation.set(.8,.3,.2);globe.add(ring);planetGroups.push(globe);
-light(s.color,13,[x-normal*.6,4.8,z],9);
+const targets=[],planetGroups=[];
+function portal(s){
+ const x=s.side*5.72,z=s.z,group=new THREE.Group();group.position.set(x,2.55,z);group.rotation.y=s.side<0?Math.PI/2:-Math.PI/2;scene.add(group);
+ const outer=new THREE.Mesh(new THREE.TorusGeometry(1.78,.16,18,96),material(s.color,.25,.55,s.color));group.add(outer);
+ const inner=new THREE.Mesh(new THREE.TorusGeometry(1.53,.045,10,96),new THREE.MeshBasicMaterial({color:s.color}));group.add(inner);
+ const backing=new THREE.Mesh(new THREE.CircleGeometry(1.52,64),new THREE.MeshStandardMaterial({color:0x102846,roughness:.25,metalness:.35,emissive:s.color,emissiveIntensity:.12,side:THREE.DoubleSide}));backing.position.z=-.08;group.add(backing);
+ const planet=new THREE.Group();planet.position.set(0,.05,.12);group.add(planet);
+ const sphere=new THREE.Mesh(new THREE.SphereGeometry(.83,40,32),material(s.planet,.5,.16,s.planet));planet.add(sphere);
+ const stripe=new THREE.Mesh(new THREE.TorusGeometry(1.12,.045,10,96),new THREE.MeshStandardMaterial({color:0xe4d5ad,metalness:.65,roughness:.3}));stripe.rotation.set(.8,.2,.25);planet.add(stripe);
+ const moon=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),material(0xf4dfaa,.4,.2));moon.position.set(1.22,.72,.15);planet.add(moon);
+ for(let k=0;k<12;k++){const a=k*Math.PI/6;const dot=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),new THREE.MeshBasicMaterial({color:0xffffff}));dot.position.set(Math.cos(a)*1.9,Math.sin(a)*1.9,.02);group.add(dot)}
+ const hit=new THREE.Mesh(new THREE.CircleGeometry(1.72,48),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));hit.position.z=.2;group.add(hit);hit.userData.subject=s;targets.push(hit);planetGroups.push({group,planet,s});
+ const nameCanvas=document.createElement('canvas');nameCanvas.width=512;nameCanvas.height=100;const ctx=nameCanvas.getContext('2d');ctx.fillStyle='#f7f9ff';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText(s.name,256,62);const tex=new THREE.CanvasTexture(nameCanvas);const label=new THREE.Mesh(new THREE.PlaneGeometry(3.5,.68),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));label.position.set(0,-2.18,.05);group.add(label);
+ point(s.color,45,[x-s.side*.45,3.2,z],13);
 }
-subjects.forEach(addDoor);
-// Recessed wall panels, floor lights and ceiling details
-for(let z=-33;z<8;z+=4){for(const side of [-1,1]){box(.035,1.2,1.8,mat(0x3b506d,.6,.2),side*5.29,3.4,z);box(.045,.035,1.1,gold,side*5.25,4.15,z);const p=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:0xd6c18b}));p.position.set(side*4.85,.025,z);scene.add(p)}}
-const starGeo=new THREE.BufferGeometry(),positions=[];for(let i=0;i<180;i++)positions.push((Math.random()-.5)*10,Math.random()*6.8-0.1,-Math.random()*42);starGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xc8d5e5,size:.035,transparent:true,opacity:.5})));
-const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let hovered=null;const info=document.querySelector('#doorInfo');
-function hits(e){pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(pointer,camera);return ray.intersectObjects(clickable)}
-renderer.domElement.addEventListener('pointermove',e=>{const h=hits(e)[0];hovered=h?.object||null;renderer.domElement.style.cursor=h?'pointer':'default';if(h){const s=h.object.userData.subject;document.querySelector('#doorName').textContent=s.name;document.querySelector('#doorDesc').textContent=s.active?s.desc+' · Giriş için tıkla':s.desc+' · Yakında';info.classList.add('show')}else info.classList.remove('show')});
-renderer.domElement.addEventListener('click',e=>{const h=hits(e)[0];if(!h)return;const s=h.object.userData.subject;if(s.active){document.querySelector('#doorDesc').textContent='Kapı açılıyor…';setTimeout(()=>location.href=s.route,450)}else{document.querySelector('#doorDesc').textContent='Bu gezegenin keşif alanı çok yakında açılacak.';info.classList.add('show')}});
-const clock=new THREE.Clock();let t=0;function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);t+=dt;planetGroups.forEach((g,i)=>{g.rotation.y=t*(.12+i*.025);g.position.y=5.25+Math.sin(t*1.1+i)*.06});camera.position.x=Math.sin(t*.12)*.08;camera.position.y=3.25+Math.sin(t*.2)*.025;camera.lookAt(0,2.7,-13);renderer.render(scene,camera)}animate();
+subjects.forEach(portal);
+// Central circular academy emblem on floor
+const emblem=new THREE.Group();emblem.position.set(0,.02,3.2);scene.add(emblem);
+const disc=new THREE.Mesh(new THREE.CircleGeometry(2.15,64),material(0x24466d,.35,.45));disc.rotation.x=-Math.PI/2;emblem.add(disc);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(2.2,.07,12,100),gold);rim.rotation.x=Math.PI/2;emblem.add(rim);
+const star=new THREE.Mesh(new THREE.SphereGeometry(.42,24,16),new THREE.MeshBasicMaterial({color:0xf0d48c}));star.position.y=.12;emblem.add(star);
+// Friendly little robot guide built from simple 3D forms
+const robot=new THREE.Group();robot.position.set(-1.8,.05,2.5);scene.add(robot);
+const white=material(0xe5edf6,.32,.35),blue=material(0x2c8fc2,.3,.35,0x125078),black=material(0x10243b,.25,.2);
+const body=new THREE.Mesh(new THREE.SphereGeometry(.48,24,20),white);body.scale.set(.82,1, .62);body.position.y=.78;robot.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.58,28,24),white);head.scale.set(1.05,.82,.75);head.position.y=1.68;robot.add(head);
+const visor=new THREE.Mesh(new THREE.SphereGeometry(.43,24,18),black);visor.scale.set(1,.55,.25);visor.position.set(0,1.72,.38);robot.add(visor);
+for(const x of [-.17,.17]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),new THREE.MeshBasicMaterial({color:0x55dfff}));eye.position.set(x,1.76,.59);robot.add(eye)}
+const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.25,10),silver);antenna.position.set(0,2.23,0);robot.add(antenna);
+const tip=new THREE.Mesh(new THREE.SphereGeometry(.08,12,10),new THREE.MeshBasicMaterial({color:0xffd67c}));tip.position.set(0,2.38,0);robot.add(tip);
+for(const x of [-.55,.55]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.42,4,10),white);arm.position.set(x,.92,0);arm.rotation.z=x<0?-.45:.45;robot.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),blue);hand.position.set(x*1.35,.7,.04);robot.add(hand)}
+const starsGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<360;i++)starPos.push((Math.random()-.5)*11,Math.random()*7,-Math.random()*46);starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xe4efff,size:.045,transparent:true,opacity:.8})));
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2(),info=document.querySelector('#doorInfo');function pick(e){pointer.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObjects(targets,true)[0]}
+renderer.domElement.addEventListener('pointermove',e=>{const h=pick(e);renderer.domElement.style.cursor=h?'pointer':'default';if(h){const s=h.object.userData.subject;document.querySelector('#doorName').textContent=s.name;document.querySelector('#doorDesc').textContent=s.active?s.desc+' Tıklayarak giriş yap.':s.desc;info.classList.add('show')}else info.classList.remove('show')});
+renderer.domElement.addEventListener('click',e=>{const h=pick(e);if(!h)return;const s=h.object.userData.subject;if(s.active){document.querySelector('#doorDesc').textContent='Matematik Gezegeni açılıyor…';info.classList.add('show');setTimeout(()=>location.href=s.route,650)}else{document.querySelector('#doorDesc').textContent='Bu gezegenin keşif kapısı çok yakında açılacak.';info.classList.add('show')}});
+const clock=new THREE.Clock();let elapsed=0;function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;planetGroups.forEach((p,i)=>{p.planet.rotation.y=elapsed*.18+i*.3;p.group.rotation.z=Math.sin(elapsed*.7+i)*.012});robot.position.y=.05+Math.sin(elapsed*1.5)*.055;robot.rotation.y=Math.sin(elapsed*.6)*.08;galaxy.rotation.z=elapsed*.025;camera.position.x=Math.sin(elapsed*.16)*.06;camera.lookAt(0,2.75,-12);renderer.render(scene,camera)}animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script></body></html>
+</script>
+</body></html>
