@@ -16,9 +16,9 @@ header{position:fixed;z-index:3;top:0;left:0;right:0;padding:clamp(14px,2.3vw,28
 .hero{position:fixed;z-index:2;top:13%;left:50%;transform:translateX(-50%);width:min(680px,88vw);text-align:center;pointer-events:none;text-shadow:0 3px 16px #07152a}
 .eyebrow{font-size:10px;font-weight:900;letter-spacing:4px;color:#d9e7f7}h1{font:800 clamp(23px,4vw,43px) Orbitron;margin:9px 0 8px;letter-spacing:1px}h1 span{color:#f0d38d}.hero p{margin:0;color:#e3ebf5;font-size:clamp(12px,1.5vw,16px)}
 .hint{margin-top:13px;color:#d6e1ee;font-size:10px;letter-spacing:1.7px}
-.door-label{position:fixed;z-index:3;width:clamp(126px,17vw,220px);padding:10px 12px;border-radius:15px;text-align:center;background:linear-gradient(145deg,#244467eF,#172943eF);border:1px solid var(--accent);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 35%,transparent);pointer-events:none;backdrop-filter:blur(8px)}
+.door-label{position:fixed;z-index:3;width:clamp(160px,19vw,250px);padding:13px 15px;border-radius:15px;text-align:center;background:linear-gradient(145deg,#244467f5,#172943f5);border:2px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 42%,transparent);pointer-events:none;backdrop-filter:blur(10px)}
 .door-label b{display:block;font:700 clamp(10px,1.2vw,14px) Orbitron;letter-spacing:.4px}.door-label small{display:block;margin-top:4px;color:#e0e9f4;font-size:10px}
-.label-math{left:2.2%;top:40%;--accent:#43c9ff}.label-turkish{left:20%;top:54%;--accent:#ffb85c}.label-science{right:20%;top:54%;--accent:#7fe18a}.label-social{right:2.2%;top:40%;--accent:#c59aff}
+.label-math{left:3%;top:43%;--accent:#43c9ff}.label-turkish{left:25%;top:62%;--accent:#ffb85c}.label-science{right:25%;top:62%;--accent:#7fe18a}.label-social{right:3%;top:43%;--accent:#c59aff}
 .robot-note{position:fixed;z-index:3;left:50%;bottom:13%;transform:translateX(-50%);padding:10px 17px;border-radius:18px;background:#f3f7ff;color:#18304d;font-weight:800;font-size:12px;box-shadow:0 8px 25px #07152a55;pointer-events:none}
 .robot-note:after{content:"";position:absolute;left:25%;bottom:-8px;border-width:9px 9px 0;border-style:solid;border-color:#f3f7ff transparent transparent}
 .status{position:fixed;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);border:1px solid #d9c17c99;border-radius:30px;background:#172d4ddd;padding:9px 22px;color:#f2d58e;font-size:11px;font-weight:900;letter-spacing:1.4px;white-space:nowrap;pointer-events:none}
@@ -66,7 +66,7 @@ const subjects=[
 ];
 const targets=[],planetGroups=[];
 function portal(s){
- const x=s.side*5.72,z=s.z,group=new THREE.Group();group.position.set(x,2.55,z);group.rotation.y=s.side<0?Math.PI/2:-Math.PI/2;scene.add(group);
+ const x=s.side*5.72,z=s.z,group=new THREE.Group();group.position.set(x,2.55,z);group.rotation.y=0;scene.add(group);
  const outer=new THREE.Mesh(new THREE.TorusGeometry(1.78,.16,18,96),material(s.color,.25,.55,s.color));group.add(outer);
  const inner=new THREE.Mesh(new THREE.TorusGeometry(1.53,.045,10,96),new THREE.MeshBasicMaterial({color:s.color}));group.add(inner);
  const backing=new THREE.Mesh(new THREE.CircleGeometry(1.52,64),new THREE.MeshStandardMaterial({color:0x102846,roughness:.25,metalness:.35,emissive:s.color,emissiveIntensity:.12,side:THREE.DoubleSide}));backing.position.z=-.08;group.add(backing);
@@ -76,7 +76,7 @@ function portal(s){
  const moon=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),material(0xf4dfaa,.4,.2));moon.position.set(1.22,.72,.15);planet.add(moon);
  for(let k=0;k<12;k++){const a=k*Math.PI/6;const dot=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),new THREE.MeshBasicMaterial({color:0xffffff}));dot.position.set(Math.cos(a)*1.9,Math.sin(a)*1.9,.02);group.add(dot)}
  const hit=new THREE.Mesh(new THREE.CircleGeometry(1.72,48),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));hit.position.z=.2;group.add(hit);hit.userData.subject=s;targets.push(hit);planetGroups.push({group,planet,s});
- const nameCanvas=document.createElement('canvas');nameCanvas.width=512;nameCanvas.height=100;const ctx=nameCanvas.getContext('2d');ctx.fillStyle='#f7f9ff';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText(s.name,256,62);const tex=new THREE.CanvasTexture(nameCanvas);const label=new THREE.Mesh(new THREE.PlaneGeometry(3.5,.68),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));label.position.set(0,-2.18,.05);group.add(label);
+ const nameCanvas=document.createElement('canvas');nameCanvas.width=640;nameCanvas.height=150;const ctx=nameCanvas.getContext('2d');ctx.fillStyle='#f7f9ff';ctx.textAlign='center';ctx.textBaseline='middle';const words=s.name.split(' ');let lines=words.length>2?[words.slice(0,2).join(' '),words.slice(2).join(' ')]:[s.name];ctx.font='bold 36px Arial';lines.forEach((line,i)=>ctx.fillText(line,320,55+i*43,610));const tex=new THREE.CanvasTexture(nameCanvas);const label=new THREE.Mesh(new THREE.PlaneGeometry(3.9,.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));label.position.set(0,-2.12,.05);group.add(label);
  point(s.color,45,[x-s.side*.45,3.2,z],13);
 }
 subjects.forEach(portal);
