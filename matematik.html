@@ -2,82 +2,62 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#05091c">
+<meta name="theme-color" content="#405779">
 <title>Matematik Gezegeni | IŞIK Eğitim Galaksisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Orbitron:wght@500;700;800&display=swap');
-:root{--cyan:#79e7ff;--gold:#ffdc87;--muted:#a9c4e7;--panel:rgba(8,23,53,.76)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:#f4f8ff;font-family:Nunito,system-ui,sans-serif;background:#030817}
-body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 75% 10%,#15376a 0,transparent 34%),radial-gradient(ellipse at 8% 75%,#14214c 0,transparent 35%),linear-gradient(145deg,#030817,#07142c 58%,#030817)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 18%,#d8f4ff 50%,transparent 60%),radial-gradient(1px 1px at 76% 22%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 45% 72%,#8ddcff 50%,transparent 60%),radial-gradient(1px 1px at 91% 83%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 25% 91%,#fff 50%,transparent 60%);background-size:340px 290px}
-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(18px,4vw,54px);border-bottom:1px solid #7bdfff22;background:#050d20a8;backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:12px}.sigil{width:42px;height:42px;border:1px solid #8beaff;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;box-shadow:0 0 24px #38bfff55,inset 0 0 14px #38bfff44}.brand b{font:800 clamp(13px,2vw,18px) Orbitron;letter-spacing:1px}.brand small{display:block;color:#8dddf5;font-size:9px;letter-spacing:2.5px;margin-top:4px}
-.back{color:#d9edff;text-decoration:none;border:1px solid #8bdfff55;border-radius:30px;padding:9px 14px;background:#0b2142aa;font-size:12px}.back:hover{background:#164274}
-main{position:relative;z-index:1;width:min(1160px,92vw);margin:0 auto;padding:34px 0 56px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;min-height:245px;padding:22px 30px;border:1px solid #72dfff3b;border-radius:26px;background:linear-gradient(110deg,#0b2044d9,#08132bd9 58%,#11264a99);box-shadow:0 20px 70px #0005,inset 0 0 45px #288dff12;overflow:hidden}
-.eyebrow{font-size:10px;letter-spacing:4px;color:var(--cyan);font-weight:900}.hero h1{font:800 clamp(25px,4vw,43px) Orbitron;margin:10px 0;color:#fff;line-height:1.2}.hero h1 span{color:var(--gold)}.hero p{color:#bdd4f2;line-height:1.6;margin:0;max-width:560px}.planet-wrap{display:grid;place-items:center;min-height:190px;position:relative}.planet{width:160px;height:160px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 27%,#a2eaff 0,#438fdf 18%,#1b4b9e 52%,#071c53 78%);box-shadow:inset -22px -18px 35px #020b2b, inset 10px 8px 25px #b5f1ff88,0 0 40px #328bff99,0 0 95px #287dff55;animation:float 6s ease-in-out infinite}.planet:before{content:"";position:absolute;inset:34% -18%;border:7px solid #83e8ffbb;border-left-color:#d6faff;border-bottom-color:#397ab9;border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 18px #5cdcff77}.planet:after{content:"";position:absolute;inset:18%;border-radius:50%;background:repeating-linear-gradient(165deg,transparent 0 17px,#8ddcff22 18px 22px,transparent 23px 34px);mix-blend-mode:screen}
+:root{--sky:#405779;--sky2:#526d8e;--ice:#91a9c0;--teal:#57939a;--violet:#8b80ad;--gold:#d6bd83;--ink:#243650;--paper:#f1f4f7;--muted:#dce5ed;--panel:rgba(244,247,250,.11);--line:rgba(229,237,244,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f6f8fb;font-family:Nunito,Arial,sans-serif;background:radial-gradient(ellipse at 82% 5%,#7890aa 0,transparent 32%),radial-gradient(ellipse at 8% 52%,#58718f 0,transparent 35%),linear-gradient(145deg,#405779,#304761 58%,#263b55);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 76% 22%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 45% 72%,#dce8f3 50%,transparent 60%),radial-gradient(1px 1px at 91% 83%,#fff 50%,transparent 60%);background-size:320px 280px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px clamp(18px,4vw,54px);background:rgba(47,68,94,.84);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px}.sigil{width:42px;height:42px;border:1px solid #d8c79e;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;background:#ffffff0b}.brand b{font:800 clamp(12px,1.7vw,17px) Orbitron;letter-spacing:.8px}.brand small{display:block;color:#d8e2eb;font-size:9px;letter-spacing:2.2px;margin-top:3px}
+.back{color:#f2f5f8;text-decoration:none;border:1px solid #dce6ef66;border-radius:24px;padding:9px 15px;background:#ffffff12;font-size:12px}.back:hover{background:#ffffff22}
+main{position:relative;z-index:1;width:min(1160px,92vw);margin:auto;padding:30px 0 56px}
+.hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;min-height:245px;padding:27px 34px;border:1px solid var(--line);border-radius:27px;background:linear-gradient(110deg,rgba(111,137,164,.68),rgba(55,79,107,.84) 58%,rgba(81,111,140,.72));box-shadow:0 22px 55px #17283b55,inset 0 1px #ffffff20;overflow:hidden}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff16;border-radius:50%;right:6%;top:-48%;box-shadow:0 0 0 24px #ffffff08,0 0 0 54px #ffffff06}
+.eyebrow{font-size:10px;letter-spacing:3.5px;color:#e2eaf1;font-weight:900}.hero h1{font:800 clamp(25px,4vw,43px) Orbitron;margin:11px 0;color:#fff;line-height:1.2}.hero h1 span{color:#ead8aa}.hero p{color:#e1e8ef;line-height:1.65;margin:0;max-width:570px;font-size:14px}
+.planet-wrap{display:grid;place-items:center;min-height:190px;position:relative;z-index:1}.planet{width:164px;height:164px;border-radius:50%;position:relative;background:radial-gradient(circle at 31% 26%,#d4e0e8 0,#91adc2 18%,#547b9a 50%,#304b6a 78%);box-shadow:inset -24px -20px 35px #1d3048,inset 10px 8px 24px #ffffff88,0 0 36px #b8d0df66,0 0 86px #a8c2d033;animation:float 7s ease-in-out infinite}
+.planet:before{content:"";position:absolute;inset:34% -18%;border:7px solid #c3d2dcaa;border-left-color:#f0e7cf;border-bottom-color:#718ba2;border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 14px #dbe5ec55}
+.planet:after{content:"";position:absolute;inset:18%;border-radius:50%;background:repeating-linear-gradient(165deg,transparent 0 17px,#d9e6ef24 18px 22px,transparent 23px 34px)}
 @keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 2px 14px}.section-head h2{font:700 17px Orbitron;margin:0;letter-spacing:.5px}.section-head p{font-size:11px;color:#8eadd2;margin:5px 0 0}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{position:relative;min-height:170px;padding:19px;border:1px solid #7adfff44;border-radius:18px;background:linear-gradient(145deg,#10294fdb,#07152fdc);box-shadow:0 12px 35px #0003;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer;text-decoration:none;color:inherit}.tile:hover{transform:translateY(-5px);border-color:#9beeffaa;box-shadow:0 18px 38px #0005,0 0 24px #1b8cff25}.tile .icon{font-size:30px;filter:drop-shadow(0 0 12px #4dbdff88)}.tile h3{font-size:16px;margin:12px 0 5px}.tile p{font-size:11px;color:#a9c4e7;line-height:1.5;margin:0}.tile .arrow{position:absolute;right:16px;top:17px;color:#85dfff;font-size:18px}.tile.featured{background:linear-gradient(145deg,#174b7c,#0a1c3d 78%);border-color:#7be7ff99}.tile.featured:after{content:"ÖNE ÇIKAN";position:absolute;right:-25px;bottom:14px;transform:rotate(-35deg);font-size:8px;letter-spacing:1px;color:#d9f8ff;background:#1978a9;padding:4px 28px}
-.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:18px}.panel{border:1px solid #79dfff38;border-radius:20px;padding:20px;background:var(--panel);box-shadow:0 12px 35px #0003}.panel h2{font:700 15px Orbitron;margin:0 0 14px}.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.topic{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#0d2345;border:1px solid #6acfff28;color:#d8eaff;font-size:12px}.topic span{color:var(--gold);font-size:16px}.rank-empty{display:flex;align-items:center;gap:13px;padding:13px;border-radius:14px;background:#0d2345}.trophy{font-size:30px}.rank-empty b{display:block;font-size:13px}.rank-empty small{display:block;color:#9db9dc;font-size:11px;margin-top:4px;line-height:1.4}.note{color:#8eaed3;font-size:10px;line-height:1.5;margin:12px 0 0}
-footer{text-align:center;color:#718eb5;font-size:9px;letter-spacing:2px;padding:10px 15px 25px}
-@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .55fr}.planet{width:125px;height:125px}.lower{grid-template-columns:1fr}}
-@media(max-width:520px){header{padding:14px}.sigil{width:34px;height:34px}.brand small{font-size:8px}.back{font-size:10px;padding:8px 10px}main{padding-top:20px}.hero{grid-template-columns:1fr;padding:21px}.planet-wrap{min-height:145px}.planet{width:112px;height:112px}.tiles{gap:9px}.tile{min-height:155px;padding:14px}.tile h3{font-size:14px}.topics{grid-template-columns:1fr}}
-
-/* Gece mavisi görsel kimliği */
-:root{--cyan:#a9bfd3;--gold:#d6c18b;--muted:#c1ccda;--panel:rgba(30,46,72,.88)}
-body{background:radial-gradient(ellipse at 75% 10%,#405574 0,transparent 36%),radial-gradient(ellipse at 8% 75%,#344967 0,transparent 38%),linear-gradient(145deg,#263653,#1e2d46 58%,#263653)}
-body:before{opacity:.36}
-header{border-bottom-color:#aabbd122;background:#263653c9}
-.sigil{border-color:#9aafc5;color:#d6c18b;box-shadow:0 0 18px #7895b533,inset 0 0 12px #7895b522}
-.brand small,.eyebrow{color:#b7c8d9}
-.back{color:#e3e9f0;border-color:#9aacc055;background:#314663}
-.back:hover{background:#405775}
-.hero{border-color:#9aacc044;background:linear-gradient(110deg,#344b69e8,#263653e8 58%,#405574bb);box-shadow:0 20px 60px #101a2d55,inset 0 0 40px #b7c8d90a}
-.hero h1 span{color:#d6c18b}
-.hero p{color:#d2dbe5}
-.planet{background:radial-gradient(circle at 32% 27%,#b7c5d3 0,#7d9bb9 18%,#456382 52%,#263653 78%);box-shadow:inset -22px -18px 35px #17243a,inset 10px 8px 25px #dbe4ed55,0 0 28px #91a8c455,0 0 70px #7189a033}
-.planet:before{border-color:#aebed0aa;border-left-color:#e0e5eb;border-bottom-color:#7189a0;box-shadow:0 0 12px #91a8c033}
-.section-head p{color:#bac8d8}
-.tile{border-color:#9aacc044;background:linear-gradient(145deg,#354b68ed,#263653ed);box-shadow:0 12px 30px #101a2d33}
-.tile:hover{border-color:#c0ccd8aa;box-shadow:0 18px 35px #101a2d55}
-.tile .icon{filter:none}
-.tile .arrow{color:#c0ccd8}
-.tile.featured{background:linear-gradient(145deg,#49617d,#293d5b 78%);border-color:#b0bfd088}
-.tile.featured:after{color:#f0e8d5;background:#687d95}
-.tile p{color:#c3cedb}
-.panel{border-color:#9aacc044;background:var(--panel);box-shadow:0 12px 30px #101a2d33}
-.topic{background:#354b68;border-color:#9aacc033;color:#e2e8ef}
-.topic span{color:#d6c18b}
-.note{color:#b4c1d0}
-.rank-empty{background:#354b68}
-.rank-empty small{color:#c0ccd8}
-footer{color:#aab8c8}
-
-</style>
-</head>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{padding:7px 11px;border-radius:20px;background:#243b5766;border:1px solid #ffffff25;color:#eaf0f5;font-size:10px;font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 2px 14px}.section-head h2{font:700 17px Orbitron;margin:0;letter-spacing:.4px}.section-head p{font-size:11px;color:#d0dbe5;margin:5px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{position:relative;min-height:190px;padding:20px;border:1px solid #e1eaf033;border-radius:20px;background:linear-gradient(145deg,rgba(133,157,179,.36),rgba(43,65,91,.62));box-shadow:0 13px 32px #1b2c4050,inset 0 1px #ffffff14;transition:transform .22s,border-color .22s,background .22s;cursor:pointer;text-decoration:none;color:inherit;overflow:hidden}.tile:hover{transform:translateY(-5px);border-color:#e9dfc2aa;background:linear-gradient(145deg,rgba(151,173,192,.46),rgba(50,75,103,.75))}
+.tile .icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:var(--tone);box-shadow:inset 0 1px #ffffff55}.tile h3{font-size:16px;margin:13px 0 6px}.tile p{font-size:11px;color:#d8e2eb;line-height:1.55;margin:0;max-width:290px}.tile .arrow{position:absolute;right:18px;top:18px;color:#e6dfcb;font-size:18px}.tile .tag{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:20px;background:#ffffff15;color:#e7edf2;font-size:9px;letter-spacing:.4px}
+.tile.featured{border-color:#e3d2a277;background:linear-gradient(145deg,rgba(120,151,174,.62),rgba(48,75,101,.78))}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:18px}.panel{border:1px solid var(--line);border-radius:20px;padding:20px;background:rgba(239,244,248,.11);box-shadow:0 12px 32px #1b2c4038}.panel h2{font:700 14px Orbitron;margin:0 0 14px}.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.topic{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff1c;color:#edf2f6;font-size:12px}.topic span{color:var(--gold);font-size:16px}
+.mission{display:flex;align-items:center;gap:13px;padding:13px;border-radius:14px;background:#ffffff12}.mission .trophy{font-size:29px}.mission b{display:block;font-size:13px}.mission small{display:block;color:#d2dde6;font-size:11px;margin-top:4px;line-height:1.4}.note{color:#d0dbe4;font-size:10px;line-height:1.5;margin:12px 0 0}
+footer{text-align:center;color:#d0dbe4;font-size:9px;letter-spacing:2px;padding:12px 15px 25px}
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:18px;background:#17283dcc;backdrop-filter:blur(8px)}.modal.show{display:grid}.modal-card{width:min(480px,100%);padding:25px;border:1px solid #dfe7ed55;border-radius:22px;background:linear-gradient(145deg,#637f9d,#354f6d);box-shadow:0 25px 70px #101d2f99;text-align:center}.modal-card .big{font-size:42px}.modal-card h3{font:700 18px Orbitron;margin:10px 0}.modal-card p{color:#e2e9ef;font-size:13px;line-height:1.6}.modal-card button{border:1px solid #e4d5ad;border-radius:12px;background:#d6bd83;color:#2c4058;padding:10px 20px;font:800 12px Nunito;cursor:pointer}
+@media(max-width:780px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .55fr}.planet{width:130px;height:130px}.lower{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:12px}.sigil{width:35px;height:35px}.brand small{font-size:7px}.back{font-size:10px;padding:8px 10px}main{padding-top:19px}.hero{grid-template-columns:1fr;padding:21px}.planet-wrap{min-height:125px}.planet{width:112px;height:112px}.tiles{gap:9px}.tile{min-height:170px;padding:14px}.tile h3{font-size:14px}.topics{grid-template-columns:1fr}.section-head h2{font-size:14px}}
+</style></head>
 <body>
 <header><div class="brand"><div class="sigil">✦</div><div><b>IŞIK EĞİTİM GALAKSİSİ</b><small>KEŞFET · ÖĞREN · PARLA</small></div></div><a class="back" href="index.html">← Galaksiye Dön</a></header>
 <main>
-<section class="hero"><div><div class="eyebrow">4. SINIF · KEŞİF MERKEZİ</div><h1>MATEMATİK <span>GEZEGENİ</span></h1><p>Sayıların, şekillerin ve problemlerin gizemli dünyasına hoş geldin! Öğren, dene, görevleri tamamla ve galaksideki yerini yükselt.</p></div><div class="planet-wrap"><div class="planet" aria-label="Matematik Gezegeni"></div></div></section>
-<div class="section-head"><div><h2>KEŞİF MERKEZLERİ</h2><p>Bir sonraki adımını seç ve maceraya başla.</p></div></div>
+<section class="hero"><div><div class="eyebrow">4. SINIF · KEŞİF MERKEZİ</div><h1>MATEMATİK <span>GEZEGENİ</span></h1><p>Sayıların, şekillerin ve problemlerin dünyasına hoş geldin! Her keşif yeni bir bilgi, her görev yeni bir başarı. Hazır mısın kaşif?</p><div class="stats"><span class="stat">✦ 7 ÖĞRENME ALANI</span><span class="stat">🚀 ETKİLEŞİMLİ GÖREVLER</span><span class="stat">🏅 ROZET YOLCULUĞU</span></div></div><div class="planet-wrap"><div class="planet" aria-label="Matematik Gezegeni"></div></div></section>
+<div class="section-head"><div><h2>KEŞİF MERKEZLERİ</h2><p>Bir merkez seç, öğrenme yolculuğuna başla.</p></div></div>
 <section class="tiles">
-<a class="tile" href="dogal-sayilar.html"><span class="arrow">↗</span><div class="icon">📡</div><h3>Konu Anlatımları</h3><p>Yeni konuları keşfet, örneklerle öğren.</p></a>
-<a class="tile" href="#" data-message="Konu çalışma alanı hazırlanıyor."><span class="arrow">↗</span><div class="icon">🧩</div><h3>Konu Çalışmaları</h3><p>Öğrendiklerini adım adım pekiştir.</p></a>
-<a class="tile" href="#" data-message="Etkinlikler hazırlanıyor."><span class="arrow">↗</span><div class="icon">🪐</div><h3>Etkinlikler</h3><p>Matematik görevlerini tamamla.</p></a>
-<a class="tile featured" href="galaksi-yarisi.html"><span class="arrow">↗</span><div class="icon">🚀</div><h3>Galaksi Yolculuğu</h3><p>Roketini hazırla, doğru cevaplarla yıldızlara ulaş!</p></a>
+<a class="tile featured" href="dogal-sayilar.html" style="--tone:#d8c99f"><span class="arrow">↗</span><div class="icon">🔭</div><h3>Sayıların Galaksisi</h3><p>Doğal sayıları keşfet, basamakları incele, yuvarlama görevlerini tamamla.</p><span class="tag">ŞİMDİ KEŞFET</span></a>
+<a class="tile" href="#" data-topic="Dört İşlem Üssü" style="--tone:#b6c9d8"><span class="arrow">↗</span><div class="icon">➕</div><h3>Dört İşlem Üssü</h3><p>Toplama, çıkarma, çarpma ve bölme becerilerini görevlerle geliştir.</p><span class="tag">YAKINDA</span></a>
+<a class="tile" href="#" data-topic="Kesirler Gezegeni" style="--tone:#c2b8d8"><span class="arrow">↗</span><div class="icon">🧩</div><h3>Kesirler Gezegeni</h3><p>Kesirleri modellerle gör, karşılaştır ve günlük yaşamla ilişkilendir.</p><span class="tag">YAKINDA</span></a>
+<a class="tile" href="#" data-topic="Geometri İstasyonu" style="--tone:#b8d5cf"><span class="arrow">↗</span><div class="icon">📐</div><h3>Geometri İstasyonu</h3><p>Şekilleri, açıları, simetriyi ve geometrik cisimleri keşfet.</p><span class="tag">YAKINDA</span></a>
+<a class="tile" href="#" data-topic="Ölçme Laboratuvarı" style="--tone:#d8c8a8"><span class="arrow">↗</span><div class="icon">📏</div><h3>Ölçme Laboratuvarı</h3><p>Uzunluk, zaman, kütle, sıvı ölçme ve çevre çalışmalarını dene.</p><span class="tag">YAKINDA</span></a>
+<a class="tile" href="#" data-topic="Veri Merkezi" style="--tone:#c2ceda"><span class="arrow">↗</span><div class="icon">📊</div><h3>Veri Merkezi</h3><p>Tablo ve grafiklerle verileri oku, karşılaştır ve yorumla.</p><span class="tag">YAKINDA</span></a>
 </section>
 <section class="lower">
-<div class="panel"><h2>BU GEZEGENDE NELER VAR?</h2><div class="topics">
-<a class="topic" href="dogal-sayilar.html" style="text-decoration:none"><span>✦</span> Doğal sayılar ↗</a><div class="topic"><span>✦</span> Dört işlem</div>
-<div class="topic"><span>✦</span> Kesirler</div><div class="topic"><span>✦</span> Geometri</div>
-<div class="topic"><span>✦</span> Ölçme</div><div class="topic"><span>✦</span> Problemler</div>
-</div><p class="note">Konu başlıkları 4. sınıf matematik içeriklerinin yerleşeceği örnek keşif alanlarıdır. İçerikler kazanımlara göre birlikte düzenlenecek.</p></div>
-<div class="panel"><h2>GALAKSİ SIRALAMASI</h2><div class="rank-empty"><div class="trophy">🏆</div><div><b>Haftanın Kaşifleri</b><small>Öğrenci girişleri ve puan sistemi bağlandığında gerçek sıralama burada görünecek.</small></div></div><p class="note">Haftalık, genel ve sınıf sıralamaları planlandı. Öğrenci puanları ortak veritabanında tutulacak.</p></div>
+<div class="panel"><h2>ÖĞRENME YOLCULUĞU</h2><div class="topics"><div class="topic"><span>✦</span> Keşfet ve hatırla</div><div class="topic"><span>✦</span> Konuyu öğren</div><div class="topic"><span>✦</span> Laboratuvarda dene</div><div class="topic"><span>✦</span> Oyunla pekiştir</div><div class="topic"><span>✦</span> Görevini tamamla</div><div class="topic"><span>✦</span> Rozetini kazan</div></div><p class="note">Tüm içerikler 4. sınıf matematik kazanımlarıyla eşleştirilecek; her etkinlik belirli bir öğrenme amacına hizmet edecek.</p></div>
+<div class="panel"><h2>KAŞİFİN BAŞARI YOLU</h2><div class="mission"><div class="trophy">🏆</div><div><b>Keşif rozetleri seni bekliyor</b><small>En yüksek puanın ve tamamladığın farklı etkinlikler başarı profilinde ayrı ayrı gösterilecek.</small></div></div><p class="note">Bu önizlemede öğrenci hesabı ve ortak puan veritabanı henüz bağlı değildir. Gerçek öğrenci kayıtları sonraki geliştirme aşamasında eklenecek.</p></div>
 </section>
 </main>
 <footer>✦ IŞIK EĞİTİM GALAKSİSİ · IŞIKLI BİLGİNLE EVRENİ AYDINLAT ✦</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="big">🪐</div><h3 id="modalTitle">Keşif merkezi</h3><p>Bu keşif merkezi hazırlanıyor. Önce Sayıların Galaksisi'ni tamamlayıp aynı öğrenme kalitesini diğer alanlara taşıyacağız.</p><button id="closeModal">Anladım</button></div></div>
 <script>
-document.querySelectorAll('[data-message]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();alert(el.dataset.message)}));
+const modal=document.getElementById('modal'),title=document.getElementById('modalTitle');
+document.querySelectorAll('[data-topic]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();title.textContent=card.dataset.topic;modal.classList.add('show')}));
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
 </script>
 </body></html>
